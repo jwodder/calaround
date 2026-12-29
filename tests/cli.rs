@@ -51,3 +51,29 @@ fn month_starts_sunday() {
             "      22 23 24 25 26 27 28\n",
         ));
 }
+
+#[test]
+fn month_start_in_first_week() {
+    Command::cargo_bin("calaround")
+        .unwrap()
+        .arg("2026-10-20")
+        .assert()
+        .success()
+        .stdout(concat!(
+            "      Su Mo Tu We Th Fr Sa\n",
+            "      ───────────┬────────\n",
+            "2026  27 28 29 30│ 1  2  3  October\n",
+            "      ───────────┘        \n",
+            "       4  5  6  7  8  9 10\n",
+            "                          \n",
+            "      11 12 13 14 15 16 17\n",
+            "                          \n",
+            "      18 19 20 21 22 23 24\n",
+            "                          \n",
+            "      25 26 27 28 29 30 31\n",
+            "      ────────────────────\n",
+            "       1  2  3  4  5  6  7  November\n",
+            "                          \n",
+            "       8  9 10 11 12 13 14\n",
+        ));
+}
