@@ -108,7 +108,7 @@ fn main() -> std::io::Result<()> {
         writeln!(&mut out)?;
         prev_mstart = mstart;
 
-        let (y, _) = w.first_ym();
+        let y = w.first_ym().map_or_else(|| Date::MIN.year(), |(y, _)| y);
         if year != Some(y) {
             write!(&mut out, "{bold}{y:<LEFT_MARGIN$}{bold:#}")?;
             year = Some(y);
@@ -116,8 +116,11 @@ fn main() -> std::io::Result<()> {
             write!(&mut out, "{e:LEFT_MARGIN$}")?;
         }
 
+        let mut seen_some = false;
+        let mut seen_none = false;
         for wd in Weekday::iter() {
             if let Some(d) = w.get(wd) {
+                seen_some = true;
                 if wd != Sunday {
                     write!(&mut out, "{}", if d.day() == 1 { VBAR } else { ' ' })?;
                 }
@@ -128,12 +131,21 @@ fn main() -> std::io::Result<()> {
                 };
                 write!(&mut out, "{style}{:2}{style:#}", d.day())?;
             } else {
+                if wd != Sunday {
+                    write!(
+                        &mut out,
+                        "{}",
+                        if seen_some && !seen_none { VBAR } else { ' ' }
+                    )?;
+                }
+                seen_none = true;
                 write!(&mut out, "  ")?;
             }
         }
 
-        let (_, m) = w.last_ym();
-        if month != Some(m) {
+        if let Some((_, m)) = w.last_ym()
+            && month != Some(m)
+        {
             write!(&mut out, "{e:MONTH_GUTTER$}{bold}{}{bold:#}", m.name())?;
             month = Some(m);
         }

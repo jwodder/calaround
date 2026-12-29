@@ -139,28 +139,24 @@ impl Week {
     }
 
     pub(super) fn month_start_wd(&self) -> Option<Weekday> {
-        self.0
-            .iter()
-            .flatten()
-            .find_map(|d| (d.day() == 1).then(|| d.weekday()))
+        let mut seen_some = false;
+        for wd in Weekday::iter() {
+            match self.0[wd.index0()] {
+                Some(d) if d.day() == 1 => return Some(wd),
+                Some(_) => seen_some = true,
+                None if !seen_some => (),
+                None => return Some(wd),
+            }
+        }
+        None
     }
 
-    pub(super) fn first_ym(&self) -> (YearInt, Month) {
-        self.0
-            .iter()
-            .flatten()
-            .map(|d| (d.year(), d.month_enum()))
-            .next()
-            .expect("Week should contain at least one Some")
+    pub(super) fn first_ym(&self) -> Option<(YearInt, Month)> {
+        self.0[0].map(|d| (d.year(), d.month_enum()))
     }
 
-    pub(super) fn last_ym(&self) -> (YearInt, Month) {
-        self.0
-            .iter()
-            .flatten()
-            .map(|d| (d.year(), d.month_enum()))
-            .next_back()
-            .expect("Week should contain at least one Some")
+    pub(super) fn last_ym(&self) -> Option<(YearInt, Month)> {
+        self.0[DAYS_IN_WEEK - 1].map(|d| (d.year(), d.month_enum()))
     }
 }
 
