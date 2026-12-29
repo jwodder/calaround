@@ -9,7 +9,7 @@ use jiff::{
 use std::collections::VecDeque;
 use std::io::Write;
 
-static HEADER: &str = " Su   Mo   Tu   We   Th   Fr   Sa ";
+static HEADER: &str = "Su Mo Tu We Th Fr Sa";
 
 /// Number of columns on the left side of the calendar, used as the margin in
 /// which the year is written
@@ -21,7 +21,7 @@ const MONTH_GUTTER: usize = 2;
 
 /// Number of columns per day of week, not counting the separator column
 /// occupied by either VBAR or a space
-const DAY_WIDTH: usize = 5;
+const DAY_WIDTH: usize = 2;
 
 const HBAR: char = '─';
 const VBAR: char = '│';
