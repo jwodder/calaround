@@ -134,10 +134,6 @@ impl Week {
             .map(Week::around)
     }
 
-    pub(super) fn enumerate(&self) -> EnumerateWeek<'_> {
-        EnumerateWeek::new(self)
-    }
-
     pub(super) fn get(&self, wd: Weekday) -> Option<Date> {
         self.0[wd.index0()]
     }
@@ -168,38 +164,6 @@ impl Week {
     }
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
-pub(super) struct EnumerateWeek<'a> {
-    week: &'a Week,
-    next_weekday: Option<Weekday>,
-}
-
-impl<'a> EnumerateWeek<'a> {
-    fn new(week: &'a Week) -> Self {
-        EnumerateWeek {
-            week,
-            next_weekday: Some(Sunday),
-        }
-    }
-}
-
-impl Iterator for EnumerateWeek<'_> {
-    type Item = (Weekday, Date);
-
-    fn next(&mut self) -> Option<(Weekday, Date)> {
-        loop {
-            let wd = self.next_weekday?;
-            self.next_weekday = match wd.next() {
-                Sunday => None,
-                wd2 => Some(wd2),
-            };
-            if let Some(date) = self.week.get(wd) {
-                return Some((wd, date));
-            }
-        }
-    }
-}
-
 fn iter_days_after(date: Date) -> impl Iterator<Item = Date> {
     date.series(jiff::Span::new().days(1)).skip(1)
 }
@@ -216,42 +180,42 @@ mod tests {
     #[test]
     fn around() {
         let week = Week::around(date(2023, 11, 16));
-        let mut iter = week.enumerate();
-        assert_eq!(iter.next(), Some((Sunday, date(2023, 11, 12))));
-        assert_eq!(iter.next(), Some((Monday, date(2023, 11, 13))));
-        assert_eq!(iter.next(), Some((Tuesday, date(2023, 11, 14))));
-        assert_eq!(iter.next(), Some((Wednesday, date(2023, 11, 15))));
-        assert_eq!(iter.next(), Some((Thursday, date(2023, 11, 16))));
-        assert_eq!(iter.next(), Some((Friday, date(2023, 11, 17))));
-        assert_eq!(iter.next(), Some((Saturday, date(2023, 11, 18))));
+        let mut iter = week.0.into_iter();
+        assert_eq!(iter.next(), Some(Some(date(2023, 11, 12))));
+        assert_eq!(iter.next(), Some(Some(date(2023, 11, 13))));
+        assert_eq!(iter.next(), Some(Some(date(2023, 11, 14))));
+        assert_eq!(iter.next(), Some(Some(date(2023, 11, 15))));
+        assert_eq!(iter.next(), Some(Some(date(2023, 11, 16))));
+        assert_eq!(iter.next(), Some(Some(date(2023, 11, 17))));
+        assert_eq!(iter.next(), Some(Some(date(2023, 11, 18))));
         assert_eq!(iter.next(), None);
     }
 
     #[test]
     fn around_sunday() {
         let week = Week::around(date(2023, 11, 12));
-        let mut iter = week.enumerate();
-        assert_eq!(iter.next(), Some((Sunday, date(2023, 11, 12))));
-        assert_eq!(iter.next(), Some((Monday, date(2023, 11, 13))));
-        assert_eq!(iter.next(), Some((Tuesday, date(2023, 11, 14))));
-        assert_eq!(iter.next(), Some((Wednesday, date(2023, 11, 15))));
-        assert_eq!(iter.next(), Some((Thursday, date(2023, 11, 16))));
-        assert_eq!(iter.next(), Some((Friday, date(2023, 11, 17))));
-        assert_eq!(iter.next(), Some((Saturday, date(2023, 11, 18))));
+        let mut iter = week.0.into_iter();
+        assert_eq!(iter.next(), Some(Some(date(2023, 11, 12))));
+        assert_eq!(iter.next(), Some(Some(date(2023, 11, 13))));
+        assert_eq!(iter.next(), Some(Some(date(2023, 11, 14))));
+        assert_eq!(iter.next(), Some(Some(date(2023, 11, 15))));
+        assert_eq!(iter.next(), Some(Some(date(2023, 11, 16))));
+        assert_eq!(iter.next(), Some(Some(date(2023, 11, 17))));
+        assert_eq!(iter.next(), Some(Some(date(2023, 11, 18))));
         assert_eq!(iter.next(), None);
     }
 
     #[test]
     fn around_saturday() {
         let week = Week::around(date(2023, 11, 18));
-        let mut iter = week.enumerate();
-        assert_eq!(iter.next(), Some((Sunday, date(2023, 11, 12))));
-        assert_eq!(iter.next(), Some((Monday, date(2023, 11, 13))));
-        assert_eq!(iter.next(), Some((Tuesday, date(2023, 11, 14))));
-        assert_eq!(iter.next(), Some((Wednesday, date(2023, 11, 15))));
-        assert_eq!(iter.next(), Some((Thursday, date(2023, 11, 16))));
-        assert_eq!(iter.next(), Some((Friday, date(2023, 11, 17))));
-        assert_eq!(iter.next(), Some((Saturday, date(2023, 11, 18))));
+        let mut iter = week.0.into_iter();
+        assert_eq!(iter.next(), Some(Some(date(2023, 11, 12))));
+        assert_eq!(iter.next(), Some(Some(date(2023, 11, 13))));
+        assert_eq!(iter.next(), Some(Some(date(2023, 11, 14))));
+        assert_eq!(iter.next(), Some(Some(date(2023, 11, 15))));
+        assert_eq!(iter.next(), Some(Some(date(2023, 11, 16))));
+        assert_eq!(iter.next(), Some(Some(date(2023, 11, 17))));
+        assert_eq!(iter.next(), Some(Some(date(2023, 11, 18))));
         assert_eq!(iter.next(), None);
     }
 }
