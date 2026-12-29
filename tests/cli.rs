@@ -25,3 +25,29 @@ fn year_boundary() {
             "      17 18 19 20 21 22 23\n",
         ));
 }
+
+#[test]
+fn month_starts_sunday() {
+    Command::cargo_bin("calaround")
+        .unwrap()
+        .arg("2026-11-05")
+        .assert()
+        .success()
+        .stdout(concat!(
+            "      Su Mo Tu We Th Fr Sa\n",
+            "      ────────────────────\n",
+            "2026  11 12 13 14 15 16 17  October\n",
+            "                          \n",
+            "      18 19 20 21 22 23 24\n",
+            "                          \n",
+            "      25 26 27 28 29 30 31\n",
+            "      ────────────────────\n",
+            "       1  2  3  4  5  6  7  November\n",
+            "                          \n",
+            "       8  9 10 11 12 13 14\n",
+            "                          \n",
+            "      15 16 17 18 19 20 21\n",
+            "                          \n",
+            "      22 23 24 25 26 27 28\n",
+        ));
+}
