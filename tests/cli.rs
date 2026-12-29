@@ -27,6 +27,33 @@ fn year_boundary() {
 }
 
 #[test]
+fn year_boundary_ansi() {
+    Command::cargo_bin("calaround")
+        .unwrap()
+        .arg("2026-12-29")
+        .env("CLICOLOR_FORCE", "1")
+        .assert()
+        .success()
+        .stdout(concat!(
+            "      \x1b[1mSu Mo Tu We Th Fr Sa\x1b[0m\n",
+            "      ────────────────────\n",
+            "\x1b[1m2026  \x1b[0m 6  7  8  9 10 11 12  \x1b[1mDecember\x1b[0m\n",
+            "                          \n",
+            "      13 14 15 16 17 18 19\n",
+            "                          \n",
+            "      20 21 22 23 24 25 26\n",
+            "                    ┌─────\n",
+            "      27 28 \x1b[7m29\x1b[0m 30 31│ 1  2  \x1b[1mJanuary\x1b[0m\n",
+            "      ──────────────┘     \n",
+            "\x1b[1m2027  \x1b[0m 3  4  5  6  7  8  9\n",
+            "                          \n",
+            "      10 11 12 13 14 15 16\n",
+            "                          \n",
+            "      17 18 19 20 21 22 23\n",
+        ));
+}
+
+#[test]
 fn month_starts_sunday() {
     Command::cargo_bin("calaround")
         .unwrap()
@@ -43,6 +70,33 @@ fn month_starts_sunday() {
             "      25 26 27 28 29 30 31\n",
             "      ────────────────────\n",
             "       1  2  3  4  5  6  7  November\n",
+            "                          \n",
+            "       8  9 10 11 12 13 14\n",
+            "                          \n",
+            "      15 16 17 18 19 20 21\n",
+            "                          \n",
+            "      22 23 24 25 26 27 28\n",
+        ));
+}
+
+#[test]
+fn month_starts_sunday_ansi() {
+    Command::cargo_bin("calaround")
+        .unwrap()
+        .arg("2026-11-05")
+        .env("CLICOLOR_FORCE", "1")
+        .assert()
+        .success()
+        .stdout(concat!(
+            "      \x1b[1mSu Mo Tu We Th Fr Sa\x1b[0m\n",
+            "      ────────────────────\n",
+            "\x1b[1m2026  \x1b[0m11 12 13 14 15 16 17  \x1b[1mOctober\x1b[0m\n",
+            "                          \n",
+            "      18 19 20 21 22 23 24\n",
+            "                          \n",
+            "      25 26 27 28 29 30 31\n",
+            "      ────────────────────\n",
+            "       1  2  3  4 \x1b[7m 5\x1b[0m  6  7  \x1b[1mNovember\x1b[0m\n",
             "                          \n",
             "       8  9 10 11 12 13 14\n",
             "                          \n",
@@ -73,6 +127,33 @@ fn month_start_in_first_week() {
             "      25 26 27 28 29 30 31\n",
             "      ────────────────────\n",
             "       1  2  3  4  5  6  7  November\n",
+            "                          \n",
+            "       8  9 10 11 12 13 14\n",
+        ));
+}
+
+#[test]
+fn month_start_in_first_week_ansi() {
+    Command::cargo_bin("calaround")
+        .unwrap()
+        .arg("2026-10-20")
+        .env("CLICOLOR_FORCE", "1")
+        .assert()
+        .success()
+        .stdout(concat!(
+            "      \x1b[1mSu Mo Tu We Th Fr Sa\x1b[0m\n",
+            "      ───────────┬────────\n",
+            "\x1b[1m2026  \x1b[0m27 28 29 30│ 1  2  3  \x1b[1mOctober\x1b[0m\n",
+            "      ───────────┘        \n",
+            "       4  5  6  7  8  9 10\n",
+            "                          \n",
+            "      11 12 13 14 15 16 17\n",
+            "                          \n",
+            "      18 19 \x1b[7m20\x1b[0m 21 22 23 24\n",
+            "                          \n",
+            "      25 26 27 28 29 30 31\n",
+            "      ────────────────────\n",
+            "       1  2  3  4  5  6  7  \x1b[1mNovember\x1b[0m\n",
             "                          \n",
             "       8  9 10 11 12 13 14\n",
         ));
