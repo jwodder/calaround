@@ -1,5 +1,6 @@
 mod week;
 use crate::week::{Week, WeekdayExt};
+use anstyle::Style;
 use clap::Parser;
 use jiff::{
     ZonedDateTime,
@@ -61,7 +62,7 @@ fn main() -> std::io::Result<()> {
     }
 
     let mut out = anstream::stdout().lock();
-    let bold = anstyle::Style::new().bold();
+    let bold = Style::new().bold();
     let mut year = None;
     let mut month = None;
     let mut prev_mstart: Option<Weekday> = None;
@@ -101,6 +102,7 @@ fn main() -> std::io::Result<()> {
                 write!(&mut out, "{ch}")?;
             }
         }
+        writeln!(&mut out)?;
         prev_mstart = mstart;
 
         let (y, _) = w.first_ym();
@@ -116,9 +118,9 @@ fn main() -> std::io::Result<()> {
                 write!(&mut out, "{}", if d.day() == 1 { VBAR } else { ' ' })?;
             }
             let style = if d == date {
-                bold
+                Style::new().invert()
             } else {
-                anstyle::Style::new()
+                Style::new()
             };
             write!(&mut out, "{style}{:2}{style:#}", d.day())?;
         }
