@@ -1,6 +1,5 @@
 [package]
 name = "calaround"
-version = "0.1.0-dev"
 edition = "2024"
 rust-version = "1.101"
 description = "Print the calendar around a given date"
@@ -8,9 +7,6 @@ authors = ["John Thorvald Wodder II <calaround@varonathe.org>"]
 repository = "https://github.com/jwodder/calaround"
 documentation = "https://github.com/jwodder/calaround"
 license = "MIT"
-keywords = []
-# See <https://crates.io/category_slugs> for a list of categories
-categories = []
 exclude = ["/.*"]
 
 [dependencies]
