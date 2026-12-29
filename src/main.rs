@@ -116,16 +116,20 @@ fn main() -> std::io::Result<()> {
             write!(&mut out, "{e:LEFT_MARGIN$}")?;
         }
 
-        for (wd, d) in w.enumerate() {
-            if wd != Sunday {
-                write!(&mut out, "{}", if d.day() == 1 { VBAR } else { ' ' })?;
-            }
-            let style = if d == date {
-                Style::new().invert()
+        for wd in Weekday::iter() {
+            if let Some(d) = w.get(wd) {
+                if wd != Sunday {
+                    write!(&mut out, "{}", if d.day() == 1 { VBAR } else { ' ' })?;
+                }
+                let style = if d == date {
+                    Style::new().invert()
+                } else {
+                    Style::new()
+                };
+                write!(&mut out, "{style}{:2}{style:#}", d.day())?;
             } else {
-                Style::new()
-            };
-            write!(&mut out, "{style}{:2}{style:#}", d.day())?;
+                write!(&mut out, "  ")?;
+            }
         }
 
         let (_, m) = w.last_ym();

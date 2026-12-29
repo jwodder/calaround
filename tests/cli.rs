@@ -158,3 +158,25 @@ fn month_start_in_first_week_ansi() {
             "       8  9 10 11 12 13 14\n",
         ));
 }
+
+#[test]
+fn beginning_of_time() {
+    Command::cargo_bin("calaround")
+        .unwrap()
+        .arg("--")
+        .arg("-009999-01-01")
+        .assert()
+        .success()
+        .stdout(concat!(
+            "      Su Mo Tu We Th Fr Sa\n",
+            "      ──┬─────────────────\n",
+            "-9999   │ 1  2  3  4  5  6  January\n",
+            "      ──┘                 \n",
+            "       7  8  9 10 11 12 13\n",
+            "                          \n",
+            "      14 15 16 17 18 19 20\n",
+            "                          \n",
+            "      21 22 23 24 25 26 27\n",
+        ));
+}
+
