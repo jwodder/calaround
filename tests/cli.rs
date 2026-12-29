@@ -199,3 +199,19 @@ fn end_of_time() {
             "      26 27 28 29 30 31│  \n",
         ));
 }
+
+#[test]
+fn no_context() {
+    Command::cargo_bin("calaround")
+        .unwrap()
+        .arg("--before=0")
+        .arg("--after=0")
+        .arg("2026-12-29")
+        .assert()
+        .success()
+        .stdout(concat!(
+            "      Su Mo Tu We Th Fr Sa\n",
+            "      ──────────────┬─────\n",
+            "2026  27 28 29 30 31│ 1  2  January\n",
+        ));
+}
