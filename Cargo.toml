@@ -1,7 +1,7 @@
 [package]
 name = "calaround"
 edition = "2024"
-rust-version = "1.101"
+rust-version = "1.88"
 description = "Print the calendar around a given date"
 authors = ["John Thorvald Wodder II <calaround@varonathe.org>"]
 repository = "https://github.com/jwodder/calaround"

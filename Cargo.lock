@@ -86,7 +86,7 @@ dependencies = [
 
 [[package]]
 name = "calaround"
-version = "0.1.0-dev"
+version = "0.0.0"
 dependencies = [
  "anstream",
  "anstyle",
