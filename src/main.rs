@@ -74,25 +74,28 @@ fn main() -> std::io::Result<()> {
 
         write!(&mut out, "{e:LEFT_MARGIN$}")?;
         for wd in Weekday::iter() {
-            write!(
-                &mut out,
-                "{}",
-                if i == 0 {
-                    if mstart == Some(wd) { TEE } else { HBAR }
-                } else if prev_mstart.is_some_and(|wd1| wd.index0() < wd1.index0()) {
-                    HBAR
-                } else if prev_mstart == Some(wd) {
-                    LR_CORNER
-                } else if mstart == Some(wd) {
-                    UL_CORNER
-                } else {
-                    ' '
-                }
-            )?;
+            if wd != Sunday {
+                write!(
+                    &mut out,
+                    "{}",
+                    if i == 0 {
+                        if mstart == Some(wd) { TEE } else { HBAR }
+                    } else if prev_mstart.is_some_and(|wd1| wd1.index0() > wd.index0())
+                        || mstart.is_some_and(|wd1| wd1.index0() < wd.index0())
+                    {
+                        HBAR
+                    } else if prev_mstart == Some(wd) {
+                        LR_CORNER
+                    } else if mstart == Some(wd) {
+                        UL_CORNER
+                    } else {
+                        ' '
+                    }
+                )?;
+            }
             let ch = if i == 0
-                || mstart
-                    .or(prev_mstart)
-                    .is_some_and(|wd1| wd.index0() <= wd1.index0())
+                || mstart.is_some_and(|wd1| wd1.index0() <= wd.index0())
+                || prev_mstart.is_some_and(|wd1| wd1.index0() > wd.index0())
             {
                 HBAR
             } else {
