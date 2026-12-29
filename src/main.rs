@@ -1,3 +1,134 @@
-fn main() {
-    println!("Hello, world!");
+mod week;
+use crate::week::{Week, WeekdayExt};
+use clap::Parser;
+use jiff::{
+    ZonedDateTime,
+    civil::{Date, Weekday, Weekday::*},
+};
+use std::collections::VecDeque;
+use std::io::Write;
+
+static HEADER: &str = " Su   Mo   Tu   We   Th   Fr   Sa ";
+
+/// Number of columns on the left side of the calendar, used as the margin in
+/// which the year is written
+const LEFT_MARGIN: usize = 6;
+
+/// Columns between the right edge of the calendar and the start of the month
+/// name
+const MONTH_GUTTER: usize = 2;
+
+/// Number of columns per day of week, not counting the separator column
+/// occupied by either VBAR or a space
+const DAY_WIDTH: usize = 5;
+
+const HBAR: char = '─';
+const VBAR: char = '│';
+const TEE: char = '┬';
+const UL_CORNER: char = '┌';
+const LR_CORNER: char = '┘';
+
+#[derive(Copy, Clone, Debug, Eq, Parser, PartialEq)]
+struct Arguments {
+    #[arg(short = 'A', long, default_value_t = 3)]
+    after: usize,
+
+    #[arg(short = 'B', long, default_value_t = 3)]
+    before: usize,
+
+    date: Option<Date>,
+}
+
+fn main() -> std::io::Result<()> {
+    let args = Arguments::parse();
+    let date = args.date.unwrap_or_else(|| ZonedDateTime::now().date());
+    let mut weeks = VecDeque::new();
+    let this_week = Week::around(date);
+    weeks.push_back(this_week);
+    let mut w = this_week;
+    for _ in 0..args.before {
+        if let Some(w2) = w.prev_week() {
+            weeks.push_front(w2);
+            w = w2;
+        }
+    }
+    let mut w = this_week;
+    for _ in 0..args.after {
+        if let Some(w2) = w.next_week() {
+            weeks.push_back(w2);
+            w = w2;
+        }
+    }
+
+    let mut out = anstream::stdout().lock();
+    let bold = anstyle::Style::new().bold();
+    let mut year = None;
+    let mut month = None;
+    let mut prev_mstart: Option<Weekday> = None;
+    let e = "";
+    writeln!(&mut out, "{e:LEFT_MARGIN$}{bold}{HEADER}{bold:#}")?;
+
+    for (i, w) in weeks.into_iter().enumerate() {
+        let mstart = w.month_start_wd();
+
+        write!(&mut out, "{e:LEFT_MARGIN$}")?;
+        for wd in Weekday::iter() {
+            write!(
+                &mut out,
+                "{}",
+                if i == 0 {
+                    if mstart == Some(wd) { TEE } else { HBAR }
+                } else if prev_mstart.is_some_and(|wd1| wd.index0() < wd1.index0()) {
+                    HBAR
+                } else if prev_mstart == Some(wd) {
+                    LR_CORNER
+                } else if mstart == Some(wd) {
+                    UL_CORNER
+                } else {
+                    ' '
+                }
+            )?;
+            let ch = if i == 0
+                || mstart
+                    .or(prev_mstart)
+                    .is_some_and(|wd1| wd.index0() <= wd1.index0())
+            {
+                HBAR
+            } else {
+                ' '
+            };
+            for _ in 0..DAY_WIDTH {
+                write!(&mut out, "{ch}")?;
+            }
+        }
+        prev_mstart = mstart;
+
+        let (y, _) = w.first_ym();
+        if year != Some(y) {
+            write!(&mut out, "{bold}{y:<LEFT_MARGIN$}{bold:#}")?;
+            year = Some(y);
+        } else {
+            write!(&mut out, "{e:LEFT_MARGIN$}")?;
+        }
+
+        for (wd, d) in w.enumerate() {
+            if wd != Sunday {
+                write!(&mut out, "{}", if d.day() == 1 { VBAR } else { ' ' })?;
+            }
+            let style = if d == date {
+                bold
+            } else {
+                anstyle::Style::new()
+            };
+            write!(&mut out, "{style}{:2}{style:#}", d.day())?;
+        }
+
+        let (_, m) = w.last_ym();
+        if month != Some(m) {
+            write!(&mut out, "{e:MONTH_GUTTER$}{bold}{}{bold:#}", m.name())?;
+            month = Some(m);
+        }
+        writeln!(&mut out)?;
+    }
+    Ok(())
 }
