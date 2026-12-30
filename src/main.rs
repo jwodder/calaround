@@ -36,12 +36,16 @@ const LR_CORNER: char = '┘';
 #[derive(Copy, Clone, Debug, Eq, Parser, PartialEq)]
 struct Arguments {
     /// Show INT weeks after the given date
-    #[arg(short = 'A', long, default_value_t = 3, value_name = "INT")]
-    after: usize,
+    #[arg(short = 'A', long, value_name = "INT")]
+    after: Option<usize>,
 
     /// Show INT weeks before the given date
-    #[arg(short = 'B', long, default_value_t = 3, value_name = "INT")]
-    before: usize,
+    #[arg(short = 'B', long, value_name = "INT")]
+    before: Option<usize>,
+
+    /// Show INT weeks before & after the given date
+    #[arg(short = 'C', long, default_value_t = 3, value_name = "INT")]
+    context: usize,
 
     /// A date in YYYY-MM-DD format.
     ///
@@ -61,13 +65,13 @@ fn main() -> ExitCode {
     weeks.push_back(this_week);
     for w in std::iter::successors(Some(this_week), Week::prev_week)
         .skip(1)
-        .take(args.before)
+        .take(args.before.unwrap_or(args.context))
     {
         weeks.push_front(w);
     }
     for w in std::iter::successors(Some(this_week), Week::next_week)
         .skip(1)
-        .take(args.after)
+        .take(args.after.unwrap_or(args.context))
     {
         weeks.push_back(w);
     }
