@@ -8,6 +8,7 @@ use jiff::{
 };
 use std::collections::VecDeque;
 use std::io::Write;
+use std::process::ExitCode;
 
 static HEADER: &str = "Su Mo Tu We Th Fr Sa";
 
@@ -52,7 +53,7 @@ struct Arguments {
     date: Option<Date>,
 }
 
-fn main() -> std::io::Result<()> {
+fn main() -> ExitCode {
     let args = Arguments::parse();
     let date = args.date.unwrap_or_else(|| ZonedDateTime::now().date());
     let mut weeks = VecDeque::new();
@@ -72,7 +73,17 @@ fn main() -> std::io::Result<()> {
             w = w2;
         }
     }
+    match print(date, weeks) {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(e) if e.kind() == std::io::ErrorKind::BrokenPipe => ExitCode::SUCCESS,
+        Err(e) => {
+            let _ = writeln!(std::io::stderr(), "calaround: {e}");
+            ExitCode::FAILURE
+        }
+    }
+}
 
+fn print(date: Date, weeks: VecDeque<Week>) -> std::io::Result<()> {
     let mut out = anstream::stdout().lock();
     let bold = Style::new().bold();
     let mut year = None;
