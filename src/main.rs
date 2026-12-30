@@ -29,14 +29,26 @@ const TEE: char = '┬';
 const UL_CORNER: char = '┌';
 const LR_CORNER: char = '┘';
 
+/// Print the calendar around a given date
+///
+/// Visit <https://github.com/jwodder/calaround> for more information.
 #[derive(Copy, Clone, Debug, Eq, Parser, PartialEq)]
 struct Arguments {
-    #[arg(short = 'A', long, default_value_t = 3)]
+    /// Show INT weeks after the given date
+    #[arg(short = 'A', long, default_value_t = 3, value_name = "INT")]
     after: usize,
 
-    #[arg(short = 'B', long, default_value_t = 3)]
+    /// Show INT weeks before the given date
+    #[arg(short = 'B', long, default_value_t = 3, value_name = "INT")]
     before: usize,
 
+    /// A date in YYYY-MM-DD format.
+    ///
+    /// The year portion uses astronomical year numbering, and any negative
+    /// year values must be written with six digits (so 2 BC is -000001).
+    ///
+    /// Only dates from 10,000 BC (-9999 in astronomical year numbering)
+    /// through 9,999 AD are supported.
     date: Option<Date>,
 }
 
