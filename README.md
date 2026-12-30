@@ -9,6 +9,10 @@
 `calaround` is a Rust program that outputs a calendar of the current week (or
 the week containing a given date) plus preceding & following weeks.
 
+Example output from 2026 December 30:
+
+![Screenshot of the program](screenshot.png)
+
 Usage
 =====
 
