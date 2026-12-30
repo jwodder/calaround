@@ -59,19 +59,17 @@ fn main() -> ExitCode {
     let mut weeks = VecDeque::new();
     let this_week = Week::around(date);
     weeks.push_back(this_week);
-    let mut w = this_week;
-    for _ in 0..args.before {
-        if let Some(w2) = w.prev_week() {
-            weeks.push_front(w2);
-            w = w2;
-        }
+    for w in std::iter::successors(Some(this_week), Week::prev_week)
+        .skip(1)
+        .take(args.before)
+    {
+        weeks.push_front(w);
     }
-    let mut w = this_week;
-    for _ in 0..args.after {
-        if let Some(w2) = w.next_week() {
-            weeks.push_back(w2);
-            w = w2;
-        }
+    for w in std::iter::successors(Some(this_week), Week::next_week)
+        .skip(1)
+        .take(args.after)
+    {
+        weeks.push_back(w);
     }
     match print(date, weeks) {
         Ok(()) => ExitCode::SUCCESS,
