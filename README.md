@@ -30,7 +30,9 @@ calendar.  The month (as of the end of the marked week) is shown on the right.
 Options
 -------
 
-- `-A INT`, `--after INT` — Show `INT` weeks after the given date [default: 3]
+- `-A INT`, `--after INT` — Show `INT` weeks after the given date
 
-- `-B INT`, `--before INT` — Show `INT` weeks before the given date [default:
-  3]
+- `-B INT`, `--before INT` — Show `INT` weeks before the given date
+
+- `-C INT`, `--context INT` — Show `INT` weeks before & after the given date
+  [default: 3]
