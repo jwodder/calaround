@@ -12,13 +12,13 @@ use std::process::ExitCode;
 
 static HEADER: &str = "Su Mo Tu We Th Fr Sa";
 
-/// Number of columns on the left side of the calendar, used as the margin in
-/// which the year is written
-const LEFT_MARGIN: usize = 6;
+const YEAR_WIDTH: usize = 5;
 
-/// Columns between the right edge of the calendar and the start of the month
-/// name
-const MONTH_GUTTER: usize = 2;
+/// Columns between the edge of the calendar and the end of the year/start of
+/// the month name
+const GUTTER: usize = 2;
+
+const LEFT_MARGIN: usize = YEAR_WIDTH + GUTTER;
 
 /// Number of columns per day of week, not counting the separator column
 /// occupied by either VBAR or a space
@@ -135,7 +135,7 @@ fn print(date: Date, weeks: VecDeque<Week>) -> std::io::Result<()> {
 
         let y = w.first_ym().map_or_else(|| Date::MIN.year(), |(y, _)| y);
         if year != Some(y) {
-            write!(&mut out, "{bold}{y:<LEFT_MARGIN$}{bold:#}")?;
+            write!(&mut out, "{bold}{y:>YEAR_WIDTH$}{bold:#}{e:GUTTER$}")?;
             year = Some(y);
         } else {
             write!(&mut out, "{e:LEFT_MARGIN$}")?;
@@ -172,7 +172,7 @@ fn print(date: Date, weeks: VecDeque<Week>) -> std::io::Result<()> {
             .last_ym()
             .map_or_else(|| Date::MAX.month_enum(), |(_, m)| m);
         if month != Some(m) {
-            write!(&mut out, "{e:MONTH_GUTTER$}{bold}{}{bold:#}", m.name())?;
+            write!(&mut out, "{e:GUTTER$}{bold}{}{bold:#}", m.name())?;
             month = Some(m);
         }
         writeln!(&mut out)?;
