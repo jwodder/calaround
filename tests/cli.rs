@@ -181,6 +181,22 @@ fn beginning_of_time() {
 }
 
 #[test]
+fn beginning_of_time_no_context() {
+    Command::cargo_bin("calaround")
+        .unwrap()
+        .arg("-C0")
+        .arg("--")
+        .arg("-009999-01-01")
+        .assert()
+        .success()
+        .stdout(concat!(
+            "      Su Mo Tu We Th Fr Sa\n",
+            "      ──┬─────────────────\n",
+            "-9999   │ 1  2  3  4  5  6  January\n",
+        ));
+}
+
+#[test]
 fn end_of_time() {
     Command::cargo_bin("calaround")
         .unwrap()
@@ -197,6 +213,21 @@ fn end_of_time() {
             "      19 20 21 22 23 24 25\n",
             "                       ┌──\n",
             "      26 27 28 29 30 31│  \n",
+        ));
+}
+
+#[test]
+fn end_of_time_no_context() {
+    Command::cargo_bin("calaround")
+        .unwrap()
+        .arg("-C0")
+        .arg("9999-12-31")
+        .assert()
+        .success()
+        .stdout(concat!(
+            "      Su Mo Tu We Th Fr Sa\n",
+            "      ─────────────────┬──\n",
+            "9999  26 27 28 29 30 31│    December\n",
         ));
 }
 
