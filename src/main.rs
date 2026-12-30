@@ -1,5 +1,5 @@
 mod week;
-use crate::week::{Week, WeekdayExt};
+use crate::week::{DateExt, Week, WeekdayExt};
 use anstyle::Style;
 use clap::Parser;
 use jiff::{
@@ -168,9 +168,10 @@ fn print(date: Date, weeks: VecDeque<Week>) -> std::io::Result<()> {
             }
         }
 
-        if let Some((_, m)) = w.last_ym()
-            && month != Some(m)
-        {
+        let m = w
+            .last_ym()
+            .map_or_else(|| Date::MAX.month_enum(), |(_, m)| m);
+        if month != Some(m) {
             write!(&mut out, "{e:MONTH_GUTTER$}{bold}{}{bold:#}", m.name())?;
             month = Some(m);
         }
