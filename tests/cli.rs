@@ -10,9 +10,7 @@ fn year_boundary() {
         .stdout(concat!(
             "       Su Mo Tu We Th Fr Sa\n",
             "       ────────────────────\n",
-            " 2026   6  7  8  9 10 11 12  December\n",
-            "                           \n",
-            "       13 14 15 16 17 18 19\n",
+            " 2026  13 14 15 16 17 18 19  December\n",
             "                           \n",
             "       20 21 22 23 24 25 26\n",
             "                     ┌─────\n",
@@ -21,8 +19,6 @@ fn year_boundary() {
             " 2027   3  4  5  6  7  8  9\n",
             "                           \n",
             "       10 11 12 13 14 15 16\n",
-            "                           \n",
-            "       17 18 19 20 21 22 23\n",
         ));
 }
 
@@ -37,9 +33,7 @@ fn year_boundary_ansi() {
         .stdout(concat!(
             "       \x1b[1mSu Mo Tu We Th Fr Sa\x1b[0m\n",
             "       ────────────────────\n",
-            "\x1b[1m 2026\x1b[0m   6  7  8  9 10 11 12  \x1b[1mDecember\x1b[0m\n",
-            "                           \n",
-            "       13 14 15 16 17 18 19\n",
+            "\x1b[1m 2026\x1b[0m  13 14 15 16 17 18 19  \x1b[1mDecember\x1b[0m\n",
             "                           \n",
             "       20 21 22 23 24 25 26\n",
             "                     ┌─────\n",
@@ -48,8 +42,6 @@ fn year_boundary_ansi() {
             "\x1b[1m 2027\x1b[0m   3  4  5  6  7  8  9\n",
             "                           \n",
             "       10 11 12 13 14 15 16\n",
-            "                           \n",
-            "       17 18 19 20 21 22 23\n",
         ));
 }
 
@@ -63,9 +55,7 @@ fn month_starts_sunday() {
         .stdout(concat!(
             "       Su Mo Tu We Th Fr Sa\n",
             "       ────────────────────\n",
-            " 2026  11 12 13 14 15 16 17  October\n",
-            "                           \n",
-            "       18 19 20 21 22 23 24\n",
+            " 2026  18 19 20 21 22 23 24  October\n",
             "                           \n",
             "       25 26 27 28 29 30 31\n",
             "       ────────────────────\n",
@@ -74,8 +64,6 @@ fn month_starts_sunday() {
             "        8  9 10 11 12 13 14\n",
             "                           \n",
             "       15 16 17 18 19 20 21\n",
-            "                           \n",
-            "       22 23 24 25 26 27 28\n",
         ));
 }
 
@@ -90,9 +78,7 @@ fn month_starts_sunday_ansi() {
         .stdout(concat!(
             "       \x1b[1mSu Mo Tu We Th Fr Sa\x1b[0m\n",
             "       ────────────────────\n",
-            "\x1b[1m 2026\x1b[0m  11 12 13 14 15 16 17  \x1b[1mOctober\x1b[0m\n",
-            "                           \n",
-            "       18 19 20 21 22 23 24\n",
+            "\x1b[1m 2026\x1b[0m  18 19 20 21 22 23 24  \x1b[1mOctober\x1b[0m\n",
             "                           \n",
             "       25 26 27 28 29 30 31\n",
             "       ────────────────────\n",
@@ -101,8 +87,6 @@ fn month_starts_sunday_ansi() {
             "        8  9 10 11 12 13 14\n",
             "                           \n",
             "       15 16 17 18 19 20 21\n",
-            "                           \n",
-            "       22 23 24 25 26 27 28\n",
         ));
 }
 
@@ -110,6 +94,7 @@ fn month_starts_sunday_ansi() {
 fn month_start_in_first_week() {
     Command::cargo_bin("calaround")
         .unwrap()
+        .arg("-C3")
         .arg("2026-10-20")
         .assert()
         .success()
@@ -136,6 +121,7 @@ fn month_start_in_first_week() {
 fn month_start_in_first_week_ansi() {
     Command::cargo_bin("calaround")
         .unwrap()
+        .arg("-C3")
         .arg("2026-10-20")
         .env("CLICOLOR_FORCE", "1")
         .assert()
@@ -175,8 +161,6 @@ fn beginning_of_time() {
             "        7  8  9 10 11 12 13\n",
             "                           \n",
             "       14 15 16 17 18 19 20\n",
-            "                           \n",
-            "       21 22 23 24 25 26 27\n",
         ));
 }
 
@@ -206,9 +190,7 @@ fn end_of_time() {
         .stdout(concat!(
             "       Su Mo Tu We Th Fr Sa\n",
             "       ────────────────────\n",
-            " 9999   5  6  7  8  9 10 11  December\n",
-            "                           \n",
-            "       12 13 14 15 16 17 18\n",
+            " 9999  12 13 14 15 16 17 18  December\n",
             "                           \n",
             "       19 20 21 22 23 24 25\n",
             "                        ┌──\n",
@@ -266,7 +248,7 @@ fn no_context() {
 fn context_override() {
     Command::cargo_bin("calaround")
         .unwrap()
-        .arg("--context=2")
+        .arg("--context=3")
         .arg("--after=4")
         .arg("2026-12-29")
         .assert()
@@ -274,7 +256,9 @@ fn context_override() {
         .stdout(concat!(
             "       Su Mo Tu We Th Fr Sa\n",
             "       ────────────────────\n",
-            " 2026  13 14 15 16 17 18 19  December\n",
+            " 2026   6  7  8  9 10 11 12  December\n",
+            "                           \n",
+            "       13 14 15 16 17 18 19\n",
             "                           \n",
             "       20 21 22 23 24 25 26\n",
             "                     ┌─────\n",
@@ -299,10 +283,8 @@ fn short_year() {
         .success()
         .stdout(concat!(
             "       Su Mo Tu We Th Fr Sa\n",
-            "       ─────┬──────────────\n",
-            "   42  30 31│ 1  2  3  4  5  April\n",
-            "       ─────┘              \n",
-            "        6  7  8  9 10 11 12\n",
+            "       ────────────────────\n",
+            "   42   6  7  8  9 10 11 12  April\n",
             "                           \n",
             "       13 14 15 16 17 18 19\n",
             "                           \n",
@@ -311,8 +293,6 @@ fn short_year() {
             "       27 28 29 30│ 1  2  3  May\n",
             "       ───────────┘        \n",
             "        4  5  6  7  8  9 10\n",
-            "                           \n",
-            "       11 12 13 14 15 16 17\n",
         ));
 }
 
@@ -320,6 +300,7 @@ fn short_year() {
 fn short_negative_year() {
     Command::cargo_bin("calaround")
         .unwrap()
+        .arg("-C3")
         .arg("--")
         .arg("-000043-03-15")
         .assert()

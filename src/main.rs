@@ -44,7 +44,7 @@ struct Arguments {
     before: Option<usize>,
 
     /// Show INT weeks before & after the given date
-    #[arg(short = 'C', long, default_value_t = 3, value_name = "INT")]
+    #[arg(short = 'C', long, default_value_t = 2, value_name = "INT")]
     context: usize,
 
     /// A date in YYYY-MM-DD format.
