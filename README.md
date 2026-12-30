@@ -35,4 +35,4 @@ Options
 - `-B INT`, `--before INT` — Show `INT` weeks before the given date
 
 - `-C INT`, `--context INT` — Show `INT` weeks before & after the given date
-  [default: 3]
+  [default: 2]
